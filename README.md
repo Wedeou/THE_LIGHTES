@@ -16,7 +16,6 @@ Comment ouvrir:
 Personnalisation:
 
 - Remplacez les SVG dans `assets/images/` par vos photos (conserver ou adapter les noms) et ajustez les textes dans `assets/app.js`.
-- Pour production, ouvrez un petit serveur (ex: `npx http-server` ou `python -m http.server`) si besoin de fetchs.
 
 Fonctionnalités incluses (simulation):
 
