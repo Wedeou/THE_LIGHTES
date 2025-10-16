@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DE-LIGHTES - Restaurant</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="site-header">
+      <div class="container">
+        <h1 class="brand" @click="go('home')">DE-LIGHTES</h1>
+        <nav class="nav">
+          <button @click="go('home')">Accueil</button>
+          <button @click="go('menu')">Menu</button>
+          <button @click="go('about')">À propos</button>
+          <button @click="go('contact')">Réserver</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section v-if="view==='home'" class="hero">
+        <div class="hero-left">
+          <h2>Bienvenue chez DE-LIGHTES</h2>
+          <p>DE-LIGHTES est un lieu de découverte culinaire qui mêle les saveurs françaises et africaines dans un cadre élégant. Chaque plat est préparé avec des ingrédients de saison, proposant à la fois des classiques français et des spécialités africaines dans une ambiance conviviale.</p>
+          <p>C'est l'endroit idéal pour une pause gourmande ou un dîner chaleureux en plein cœur de la ville.</p>
+          <div class="cta">
+            <button @click="go('menu')">Voir le menu</button>
+            <button @click="go('contact')" class="outline">Réserver</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <img src="assets/pictures/tno.png" alt="restaurant photo">
+        </div>
+      </section>
+
+      <section v-if="view==='home'" class="cuisines">
+        <h3>Nos inspirations culinaires</h3>
+        <div class="grid">
+          <article class="card">
+            <img src="assets/pictures/popo.jpeg" alt="Cuisine française">
+            <h4>Cuisine française</h4>
+            <p>Les classiques français revisités avec élégance, préparés avec des ingrédients de saison.</p>
+          </article>
+          <article class="card">
+            <img src="assets/pictures/rest10.jpeg" alt="Cuisine africaine">
+            <h4>Saveurs africaines</h4>
+            <p>Une alliance de saveurs riches et authentiques, où chaque ingrédient apporte sa touche unique.</p>
+          </article>
+          <article class="card">
+            <img src="assets/pictures/rest6.jpg" alt="Spécialités barbecue">
+            <h4>Spécialités barbecue</h4>
+            <p>Viandes grillées sublimées par des marinades et des épices, pour une cuisine simple mais savoureuse.</p>
+          </article>
+        </div>
+      </section>
+
+      <section v-if="view==='menu'" class="menu">
+        <h2>Nos Menus</h2>
+        <div class="tabs">
+          <button :class="{active:menuTab==='midi'}" @click="menuTab='midi'">Menus Midi</button>
+          <button :class="{active:menuTab==='dinner'}" @click="menuTab='dinner'">Menus Dîner</button>
+          <button :class="{active:menuTab==='african'}" @click="menuTab='african'">Spécialités Africaines</button>
+          <button :class="{active:menuTab==='drinks'}" @click="menuTab='drinks'">Boissons</button>
+        </div>
+
+        <div class="menu-grid">
+          <article v-for="item in filteredMenu" :key="item.id" class="menu-item" :class="{'menu-item-full': item.items}">
+            <img:src="item.image" :alt="item.category">
+            <div class="menu-content">
+              <h3 class="menu-title">{{ item.category }} <span v-if="item.origin">({{ item.origin }})</span></h3>
+              
+              <!-- Menu avec items (midi, dîner, boissons) -->
+              <div v-if="item.items" class="menu-items">
+                <div v-for="course in item.items" class="menu-course">
+                  <h4>{{ course.type || course.name }}</h4>
+                  <p class="desc">
+                    <strong v-if="course.type">{{ course.name }} :</strong>
+                    {{ course.description }}
+                    <span v-if="course.price" class="price">{{ course.price }}</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Menu simple (spécialités africaines) -->
+              <div v-else>
+                <p class="desc">{{ item.description }}</p>
+              </div>
+
+              <p class="price" v-if="item.price">{{ item.price }}</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section v-if="view==='about'" class="about">
+        <h2>À propos de nous</h2>
+        <p>Bienvenue chez DE-LIGHTES, un restaurant où la gastronomie africaine rencontre l'élégance de la cuisine internationale. Situé au cœur de la ville, nous vous offrons une expérience culinaire inoubliable dans une ambiance chaleureuse et conviviale.</p>
+        
+        <div class="about-highlight">
+          <p>Notre fierté : les spécialités africaines, préparées avec des ingrédients frais et des épices typiques, pour célébrer la richesse des saveurs du continent.</p>
+        </div>
+        
+        <div class="about-drinks">
+          <h4>Nos boissons</h4>
+          <p>Pour accompagner vos repas, notre carte propose des jus naturels (gingembre, bissap, tamarin, baobab…) ainsi qu'une sélection de cocktails, boissons gazeuses et vins soigneusement choisis.</p>
+        </div>
+        
+        <h3>Une expérience pour tous</h3>
+        <p>Que ce soit pour un dîner en famille, une sortie entre amis ou une occasion spéciale, DE-LIGHTES est l'endroit idéal pour partager des moments mémorables autour de plats savoureux et de boissons rafraîchissantes.</p>
+        
+        <p class="about-cta">Rejoignez-nous pour une immersion dans la lumière des saveurs authentiques et raffinées.</p>
+
+        <div class="about-contact">
+          <h3>Nous contacter</h3>
+          <P>Vous pouvez nous envoyer un message via cet formulaire </P>
+          <div class="forms">
+            <form @submit.prevent="submitContact" class="form">
+              <h4>Message</h4>
+              <label>Nom<input v-model="contact.name" required></label>
+              <label>Email<input v-model="contact.email" type="email" required></label>
+              <label>Message<textarea v-model="contact.message" required></textarea></label>
+              <button type="submit">Envoyer</button>
+              <p v-if="contactSent" class="success">Message envoyé (simulation).</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="view==='contact'" class="contact">
+        <h2>Réservation</h2>
+        <p>Utiliser le formulaire ci-dessous pour réserver une table directement.</p>
+        <div class="forms">
+          <form @submit.prevent="submitReservation" class="form">
+            <h4>Réserver une table</h4>
+            <label>Nom<input v-model="res.name" required></label>
+            <label>Email<input v-model="res.email" type="email" required></label>
+            <label>Jour<input v-model="res.date" type="date" required></label>
+            <label>Heure<input v-model="res.time" type="time" required></label>
+            <label>Personnes<input v-model.number="res.people" type="number" min="1" required></label>
+            <button type="submit">Réserver</button>
+            <p v-if="resSent" class="success">Réservation enregistrée (simulation).</p>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>Localisation</h4>
+          <p>Boulevard des Evalas, 210 Kara, Togo</p>
+          <p>Accès : métro (Ligne 1 – Station Zener), bus (Lignes 22, 33 – arrêt Palais des Congrès)</p>
+          <p>Parking gratuit à proximité</p>
+        </div>
+        <div>
+          <h4>Contacts</h4>
+          <p>Téléphone : +228 23 45 67 89</p>
+          <p>Email : <a href="mailto:contact@delightesrestaurant.tg">contact@delightesrestaurant.tg</a></p>
+          <p>Site web : <a href="http://delightesrestaurant.tg" target="_blank" rel="noopener">delightesrestaurant.tg</a></p>
+        </div>
+        <div>
+          <h4>Réseaux sociaux & Horaires</h4>
+          <p>Instagram : <a href="https://instagram.com/delightesrestaurant" target="_blank" rel="noopener">@delightesrestaurant</a></p>
+          <p>Facebook : <strong>DE-LIGHTES Restaurant</strong></p>
+          <h5>Horaires d’ouverture</h5>
+          <p>Lundi à vendredi : 12h à 14h / 19h à 23h</p>
+          <p>Samedi : 12h à 15h / 19h à minuit</p>
+          <p>Dimanche : Barbecue</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

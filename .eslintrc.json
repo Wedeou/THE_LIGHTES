@@ -1,0 +1,30 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+
+  "extends": ["eslint:recommended"],
+
+  "globals": {
+    "Vue": "readonly",
+    "Atomics": "readonly",
+    "SharedArrayBuffer": "readonly"
+  },
+
+  "plugins": ["prettier"],
+
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-console": "off",
+    "semi": ["error", "always"],
+    "quotes": ["error", "single"],
+    "indent": ["error", 2],
+    "comma-dangle": ["error", "always-multiline"],
+    "no-undef": "error",
+    "consistent-return": "warn",
+    "no-eval": "error",
+    "no-alert": "warn"
+  }
+}
