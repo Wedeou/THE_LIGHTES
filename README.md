@@ -1,4 +1,4 @@
-# Le Gourmet - Site Restaurant (minimal)
+#THE_LIGHTES -  Restaurant 
 
 Ce petit projet fournit une version statique et minimaliste d'un site web pour un restaurant, construit avec HTML, CSS et Vue 3 via CDN.
 
